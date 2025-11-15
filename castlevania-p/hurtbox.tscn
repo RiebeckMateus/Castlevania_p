@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://6hboit4e0r7"]
+
+[node name="Hurtbox" type="Area2D"]

@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://wvjgv1btecdv"]
+
+[ext_resource type="Script" uid="uid://xk0w6pfy3ux1" path="res://test_stage.gd" id="1_qbgws"]
+[ext_resource type="PackedScene" uid="uid://don8p77wypjb4" path="res://test_block.tscn" id="1_vwyws"]
+[ext_resource type="Script" uid="uid://oor47b5ebjg7" path="res://camera_2d_test_stage.gd" id="2_m1ymf"]
+[ext_resource type="PackedScene" uid="uid://bshqeeialdx4h" path="res://player.tscn" id="2_uww70"]
+[ext_resource type="PackedScene" uid="uid://dahf4yulser1k" path="res://enemy_test.tscn" id="3_uww70"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1ymf"]
+size = Vector2(214, 128)
+
+[node name="TestStage" type="Node2D"]
+script = ExtResource("1_qbgws")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("2_m1ymf")
+
+[node name="Base" parent="." instance=ExtResource("2_uww70")]
+position = Vector2(42, 171)
+
+[node name="TestBlock" parent="." instance=ExtResource("1_vwyws")]
+position = Vector2(64, 256)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(235, 256)
+shape = SubResource("RectangleShape2D_m1ymf")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(663, 212)
+shape = SubResource("RectangleShape2D_m1ymf")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(449, 256)
+shape = SubResource("RectangleShape2D_m1ymf")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(877, 180)
+shape = SubResource("RectangleShape2D_m1ymf")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1092, 242)
+shape = SubResource("RectangleShape2D_m1ymf")
+
+[node name="EnemyTest" parent="." instance=ExtResource("3_uww70")]
+position = Vector2(449, 132)
+
+[node name="EnemyTest2" parent="." instance=ExtResource("3_uww70")]
+position = Vector2(335, 133)

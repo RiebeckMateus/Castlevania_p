@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3 uid="uid://dahf4yulser1k"]
+
+[ext_resource type="Script" uid="uid://crblfl06bl65q" path="res://Scripts/enemy_test.gd" id="1_5det1"]
+[ext_resource type="Texture2D" uid="uid://cn1w7kvpiymbf" path="res://icon.svg" id="1_tekfo"]
+[ext_resource type="PackedScene" uid="uid://6dyvw28eatyh" path="res://hitbox.tscn" id="2_tegdf"]
+[ext_resource type="PackedScene" uid="uid://bhy7vc2e5ejbw" path="res://health_component.tscn" id="3_c6iok"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tegdf"]
+size = Vector2(62, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6iok"]
+size = Vector2(47, 45)
+
+[node name="EnemyTest" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_5det1")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tekfo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("RectangleShape2D_tegdf")
+
+[node name="Hitbox" parent="CharacterBody2D" instance=ExtResource("2_tegdf")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Hitbox"]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_c6iok")
+debug_color = Color(0.8752342, 0.2616081, 0.57488984, 0.41960785)
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_c6iok")]
